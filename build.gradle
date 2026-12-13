@@ -1,0 +1,47 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+version = '1.1.0'
+group = 'dev.kitsuya'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge {
+    version = '21.1.268'
+    runs {
+        server { server(); programArgument '--nogui' }
+        client { client(); gameDirectory = file('clientRun') }
+    }
+    mods { pharazurpc { sourceSet sourceSets.main } }
+}
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven { url = uri('https://cursemaven.com') }
+        }
+        filter { includeGroup 'curse.maven' }
+    }
+}
+
+configurations {
+    manasCore {
+        canBeConsumed = false
+        canBeResolved = true
+        transitive = false
+    }
+}
+
+// ManasCore packages the skill and storage APIs as nested libraries.
+def extractApi = tasks.register('extractManasApi', Sync) {
+    from({ zipTree(configurations.manasCore.singleFile) }) {
+        include 'META-INF/jars/*.jar'
+    }
+    into layout.buildDirectory.dir('manas')
+}
+
+dependencies {
+    manasCore 'curse.maven:manascore-619025:8022425@jar'
+    compileOnly 'curse.maven:tensura-reincarnated-643695:9476869@jar'
+    compileOnly files(extractApi.map { it.destinationDir }).asFileTree.matching { include '**/*.jar' }
+}
+
+compileJava.dependsOn extractApi

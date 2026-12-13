@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="pharazurpc"
+version="1.1.0"
+displayName="Pharazu Rich Presence"
+authors="KitsuyaDev"
+displayURL="https://kitsuya.dev"
+description="A private, configurable Discord character profile for Pharazu. https://github.com/KitsuyaDev"
+[[dependencies.pharazurpc]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,21.2)"
+[[dependencies.pharazurpc]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+[[dependencies.pharazurpc]]
+modId="tensura"
+type="optional"
+ordering="AFTER"
+versionRange="[2.0.1.5,)"
+
+[[mixins]]
+config="pharazurpc.mixins.json"
+
